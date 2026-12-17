@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>後台管理｜島嶼天氣圖</title><meta name="robots" content="noindex"><link rel="stylesheet" href="css/style.css"></head><body>
+<header class="top"><a class="brand" href="./">島嶼天氣圖 <span>ADMIN</span></a><nav><a href="./">回前台</a><button id="logoutBtn" hidden>登出</button></nav></header>
+<main>
+<section id="loginBox" class="panel login"><h1>後台登入</h1>
+<p class="hint">示範模式：帳號密碼寫在 README，僅供本機示範。GitHub Pages 無真實後端，公開 repo 不可放真實密碼或真實用戶資料；正式版請接 Supabase（見 README）。</p>
+<form id="loginForm"><label>Email <input id="loginEmail" type="email" required autocomplete="username"></label>
+<label>密碼 <input id="loginPw" type="password" required autocomplete="current-password"></label>
+<button class="primary" type="submit">登入</button><p id="loginMsg" role="alert"></p></form></section>
+
+<section id="adminBox" hidden>
+<div class="panel"><h1>用戶管理儀表板</h1><p class="hint">示範資料存於瀏覽器 localStorage，不跨裝置、不具安全性。</p>
+<div id="kpis" class="kpis"></div>
+<div class="dashGrid"><div><h3>用戶成長（依建立月份）</h3><div id="growthChart"></div><h3>關注地區分布</h3><div id="regionChart"></div></div>
+<div><h3>通知偏好分布</h3><div id="notifyChart"></div><h3>狀態分布</h3><div id="statusChart"></div></div></div></div>
+
+<div class="panel"><h2>用戶資料</h2>
+<div class="filters"><label>搜尋 <input id="q" type="search" placeholder="姓名 / email / 電話"></label>
+<label>關注地區 <select id="fRegion"><option value="">全部</option><option>北部</option><option>中部</option><option>南部</option><option>東部</option><option>離島</option></select></label>
+<label>狀態 <select id="fStatus"><option value="">全部</option><option>啟用</option><option>停用</option></select></label>
+<label>排序 <select id="fSort"><option value="created">建立日期</option><option value="name">姓名</option><option value="trips">行程數</option></select></label></div>
+<form id="userForm" class="filters">
+<input type="hidden" id="uId">
+<label>姓名 <input id="uName" required></label><label>Email <input id="uEmail" type="email" required></label>
+<label>電話 <input id="uPhone"></label>
+<label>關注縣市 <input id="uCounty" placeholder="臺北市"></label>
+<label>關注地區 <select id="uRegion"><option>北部</option><option>中部</option><option>南部</option><option>東部</option><option>離島</option></select></label>
+<label>通知偏好 <select id="uNotify"><option>每日預報</option><option>降雨提醒</option><option>警特報</option><option>不通知</option></select></label>
+<label>行程數 <input id="uTrips" type="number" min="0" value="0"></label>
+<label>狀態 <select id="uStatus"><option>啟用</option><option>停用</option></select></label>
+<button class="primary" type="submit">儲存用戶</button><button type="button" id="resetForm">清除</button></form>
+<div class="row"><button id="exportCsv">匯出 CSV</button><button id="restoreDemo">還原示範資料</button></div>
+<div class="scrollX"><table><thead><tr><th>姓名</th><th>Email</th><th>電話</th><th>關注縣市</th><th>地區</th><th>通知</th><th>行程數</th><th>狀態</th><th>建立日期</th><th>操作</th></tr></thead>
+<tbody id="tbody"></tbody></table></div></div>
+</section></main>
+<script src="js/data.js"></script><script src="js/admin.js"></script></body></html>

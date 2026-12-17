@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>島嶼天氣圖｜台灣天氣變化地圖與時間軸</title><meta name="description" content="台灣22縣市即時天氣地圖、未來72小時時間軸播放、14天變化趨勢、儀表板交叉分析與行程天氣清單分享。">
+<meta property="og:title" content="島嶼天氣圖｜台灣天氣變化"><meta property="og:description" content="地圖看全台天氣，時間軸播放未來72小時變化。"><meta property="og:type" content="website"><meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Outside_Taipei_101,_Nov_2024.jpg?width=1200">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><a class="brand" href="./">島嶼天氣圖 <span>TAIWAN WEATHER ATLAS</span></a><nav><a href="#mapSec">天氣地圖</a><a href="#detail">縣市詳情</a><a href="#dash">交叉分析</a><a href="#trip">行程天氣</a><a href="admin.html">後台管理</a></nav></header>
+<main id="main">
+<section class="hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taroko-Gorge_Hualien_Taiwan_Pudu-Bridge-at-Taroko-National-Park-01.jpg?width=1200" alt="太魯閣峽谷真實照片"><div class="heroTxt"><p class="eyebrow">地圖 × 時間軸 × 即時預報</p><h1>看見台灣天氣<br>如何一小時一小時變化</h1><p id="srcLine">資料載入中…</p><p class="warn">正式天氣警特報請以<a href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">中央氣象署</a>公告為準。</p></div></section>
+
+<section id="mapSec" class="panel"><div class="secHead"><h2>全台天氣地圖</h2><div class="layers" role="group" aria-label="地圖圖層">
+<button data-layer="temp" class="on">溫度</button><button data-layer="rain">降雨機率</button><button data-layer="wind">風速</button><button data-layer="hum">濕度</button></div></div>
+<div class="mapGrid"><div class="mapWrap">
+<svg id="twMap" viewBox="0 0 420 500" role="img" aria-label="台灣各縣市天氣地圖">
+<path class="island" d="M318 42 L356 58 L366 96 L356 140 L362 190 L350 250 L326 322 L292 398 L258 452 L232 470 L214 430 L196 372 L182 318 L196 286 L208 250 L222 214 L238 176 L258 138 L282 96 L300 60 Z"/>
+<rect class="inset" x="18" y="34" width="118" height="76" rx="10"/><text class="insetT" x="28" y="54">馬祖</text>
+<rect class="inset" x="18" y="158" width="118" height="76" rx="10"/><text class="insetT" x="28" y="178">金門</text>
+<rect class="inset" x="18" y="262" width="118" height="76" rx="10"/><text class="insetT" x="28" y="282">澎湖</text>
+<g id="points"></g></svg>
+<div class="legend" id="legend"></div></div>
+<aside><div id="kpis" class="kpis"></div><h3 id="rankTitle">排行</h3><ol id="ranking" class="ranking"></ol></aside></div>
+<div class="timeline"><button id="playBtn" aria-label="播放或暫停時間軸">▶ 播放</button>
+<input id="timeSlider" type="range" min="0" max="71" value="0" aria-label="未來72小時時間軸">
+<strong id="timeLabel">現在</strong><span class="hint">拖曳或播放，看未來 72 小時全台變化</span></div>
+</section>
+
+<section id="detail" class="panel"><div class="secHead"><h2 id="detailTitle">縣市詳情</h2>
+<label>選擇縣市 <select id="countySel"></select></label></div>
+<div id="detailBody"></div>
+<h3>未來 72 小時逐時變化</h3><div id="hourlyChart" class="chart"></div>
+<h3>未來 14 天每日趨勢</h3><div id="dailyChart" class="chart"></div><div id="dailyTable" class="scrollX"></div></section>
+
+<section id="dash" class="panel"><h2>儀表板交叉分析</h2>
+<div class="filters"><label>關鍵字 <input id="fKw" type="search" placeholder="縣市名稱"></label>
+<label>地區 <select id="fRegion"><option value="">全部</option><option>北部</option><option>中部</option><option>南部</option><option>東部</option><option>離島</option></select></label>
+<label>天氣型態 <select id="fType"><option value="">全部</option><option>晴朗</option><option>多雲</option><option>霧</option><option>降雨</option><option>雷雨</option></select></label>
+<label>溫度帶 <select id="fTemp"><option value="">全部</option><option value="cold">18°C 以下</option><option value="mild">18–25°C</option><option value="warm">25°C 以上</option></select></label>
+<label>降雨機率 <select id="fRain"><option value="">全部</option><option value="low">30% 以下</option><option value="mid">30–60%</option><option value="high">60% 以上</option></select></label>
+<label>排序 <select id="fSort"><option value="tempDesc">溫度高→低</option><option value="tempAsc">溫度低→高</option><option value="rainDesc">降雨機率高→低</option><option value="windDesc">風速高→低</option><option value="name">縣市名稱</option></select></label></div>
+<div class="dashGrid"><div><h3>地區 × 天氣型態矩陣（點格子交叉篩選）</h3><div id="matrix" class="scrollX"></div></div>
+<div><h3>各地區平均溫度</h3><div id="regionChart"></div><h3>天氣型態分布</h3><div id="typeChart"></div></div></div>
+<p id="cardCount"></p><div id="cards" class="cards"></div>
+<h3>多縣市比較（最多 4 個）</h3><div id="compare" class="scrollX"><p>在縣市卡片勾選「比較」即可並排比較未來一週。</p></div></section>
+
+<section id="trip" class="panel"><h2>行程天氣清單</h2>
+<div class="filters"><label>清單名稱 <input id="tripName" value="我的台灣行程天氣"></label>
+<label>加入縣市 <select id="tripCounty"></select></label>
+<label>日期 <input id="tripDate" type="date"></label>
+<button id="tripAdd" class="primary">加入清單</button></div>
+<div id="tripList"></div>
+<div class="row"><button id="tripShare" class="primary">產生並複製分享連結</button><button id="tripPrint">列印</button><button id="tripDl">下載文字清單</button><button id="copySite">複製網站連結</button></div>
+<p class="hint">分享連結會把清單編碼在網址中，開啟連結直接在本頁顯示，不需下載或登入。</p>
+<div id="sharedTrip"></div></section>
+</main>
+<footer><p>天氣資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>；警特報以<a href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">中央氣象署</a>為準。照片為 Wikimedia Commons 真實照片，授權見 <a href="CREDITS.md">CREDITS.md</a>。穿著與出行建議為規則產生，僅供參考。</p></footer>
+<script src="js/data.js"></script><script src="js/app.js"></script></body></html>

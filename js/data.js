@@ -1,0 +1,27 @@
+window.CONFIG={supabaseUrl:"",supabaseAnonKey:""}; // 預留：填入後可改接 Supabase Auth/Postgres，見 README
+window.COUNTIES=[
+{id:"taipei",name:"臺北市",region:"北部",lat:25.03,lon:121.56,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Outside_Taipei_101,_Nov_2024.jpg?width=1200",x:330,y:78},
+{id:"newtaipei",name:"新北市",region:"北部",lat:25.01,lon:121.46,img:"https://commons.wikimedia.org/wiki/Special:FilePath/A-mei_Tea_House.jpg?width=1200",x:318,y:92},
+{id:"keelung",name:"基隆市",region:"北部",lat:25.13,lon:121.74,img:"https://commons.wikimedia.org/wiki/Special:FilePath/20190415_Yehliu_geopark_rock_formations-1.jpg?width=1200",x:352,y:62},
+{id:"taoyuan",name:"桃園市",region:"北部",lat:24.99,lon:121.30,img:"https://commons.wikimedia.org/wiki/Special:FilePath/2020_Sunset_of_Tamsui_Fisherman%27s_Wharf_i.jpg?width=1200",x:298,y:102},
+{id:"hsinchu-city",name:"新竹市",region:"北部",lat:24.80,lon:120.97,img:"https://commons.wikimedia.org/wiki/Special:FilePath/YangmingshanNP_MenHuanChao_001.jpg?width=1200",x:272,y:128},
+{id:"hsinchu",name:"新竹縣",region:"北部",lat:24.83,lon:121.01,img:"https://commons.wikimedia.org/wiki/Special:FilePath/ShiFengWaterFall_002.jpg?width=1200",x:286,y:140},
+{id:"yilan",name:"宜蘭縣",region:"北部",lat:24.70,lon:121.74,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Taiwan_2009_CingShui_Cliffs_on_SuHua_Highway_FRD_6762_Pano_Extracted.jpg?width=1200",x:350,y:128},
+{id:"miaoli",name:"苗栗縣",region:"中部",lat:24.56,lon:120.82,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_of_Gaomei_Wetland.JPG?width=1200",x:258,y:162},
+{id:"taichung",name:"臺中市",region:"中部",lat:24.14,lon:120.68,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_of_Gaomei_Wetland.JPG?width=1200",x:242,y:200},
+{id:"changhua",name:"彰化縣",region:"中部",lat:24.05,lon:120.54,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lugang_Koo%27s_House.JPG?width=1200",x:228,y:222},
+{id:"nantou",name:"南投縣",region:"中部",lat:23.96,lon:120.97,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_of_Sun_Moon_Lake_01.jpg?width=1200",x:278,y:228},
+{id:"yunlin",name:"雲林縣",region:"中部",lat:23.71,lon:120.43,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Evergreen_grassland.jpg?width=1200",x:216,y:258},
+{id:"chiayi-city",name:"嘉義市",region:"南部",lat:23.48,lon:120.45,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Alishan,_Part_IV_-_Alishan5348.jpg?width=1200",x:220,y:292},
+{id:"chiayi",name:"嘉義縣",region:"南部",lat:23.45,lon:120.57,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Alishan,_Part_IV_-_Alishan5348.jpg?width=1200",x:238,y:300},
+{id:"tainan",name:"臺南市",region:"南部",lat:22.99,lon:120.20,img:"https://commons.wikimedia.org/wiki/Special:FilePath/%E8%87%BA%E5%8D%97%E5%B8%82%E5%AE%89%E5%B9%B3%E5%8D%80%E5%AE%89%E5%B9%B3%E5%8F%A4%E5%A0%A1%E8%88%87%E8%87%BA%E7%81%A3%E5%9F%8E%E6%AE%98%E8%B9%9F.jpg?width=1200",x:196,y:348},
+{id:"kaohsiung",name:"高雄市",region:"南部",lat:22.62,lon:120.31,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Kaohsiung_Taiwan_Dragon-and-Tiger-Pagodas-01.jpg?width=1200",x:210,y:392},
+{id:"pingtung",name:"屏東縣",region:"南部",lat:22.67,lon:120.49,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Maobitou_Cape_01.jpg?width=1200",x:238,y:416},
+{id:"hualien",name:"花蓮縣",region:"東部",lat:23.97,lon:121.60,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Taroko-Gorge_Hualien_Taiwan_Pudu-Bridge-at-Taroko-National-Park-01.jpg?width=1200",x:344,y:214},
+{id:"taitung",name:"臺東縣",region:"東部",lat:22.75,lon:121.15,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Sansiantai_Bridge_01.jpg?width=1200",x:292,y:378},
+{id:"penghu",name:"澎湖縣",region:"離島",lat:23.57,lon:119.58,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Penghu_Great_Bridge.jpg?width=1200",x:78,y:300},
+{id:"kinmen",name:"金門縣",region:"離島",lat:24.43,lon:118.32,img:"https://commons.wikimedia.org/wiki/Special:FilePath/Juguang_Tower.jpg?width=1200",x:66,y:196},
+{id:"matsu",name:"連江縣",region:"離島",lat:26.16,lon:119.95,img:"https://commons.wikimedia.org/wiki/Special:FilePath/2010_07_15530_5509,_Chintsun_Taiwan.JPG?width=1200",x:78,y:72}
+];
+window.WMO={0:"晴朗",1:"大致晴朗",2:"多雲時晴",3:"陰天",45:"霧",48:"霧淞",51:"毛毛雨",53:"毛毛雨",55:"毛毛雨",56:"凍毛毛雨",57:"凍毛毛雨",61:"小雨",63:"中雨",65:"大雨",66:"凍雨",67:"凍雨",71:"小雪",73:"中雪",75:"大雪",77:"雪粒",80:"陣雨",81:"陣雨",82:"強陣雨",85:"陣雪",86:"陣雪",95:"雷雨",96:"雷雨夾冰雹",99:"雷雨夾冰雹"};
+window.wxType=c=>c>=95?"雷雨":(c>=51&&c<=82)?"降雨":c>=45?"霧":c>=2?"多雲":"晴朗";
