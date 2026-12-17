@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-const DEMO_EMAIL="78257191",DEMO_PW="78257191"; // 後台帳號（公開 repo 可見，勿與其他重要帳號共用密碼；正式版改用 Supabase Auth）
+const DEMO_EMAIL="changtingxie@gmail.com",DEMO_PW="78257191"; // 後台帳號（公開 repo 可見，勿與其他重要帳號共用密碼；正式版改用 Supabase Auth）
 const seed=[["王小明","ming@example.tw","0912-000-001","臺北市","北部","每日預報",3,"啟用","2026-08-03"],
 ["陳小華","hua@example.tw","0912-000-002","高雄市","南部","降雨提醒",5,"啟用","2026-08-18"],
 ["林大同","tong@example.tw","0912-000-003","花蓮縣","東部","警特報",2,"啟用","2026-09-02"],

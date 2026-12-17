@@ -27,7 +27,7 @@ cd taiwan-weather-deploy && python3 -m http.server 8000
 3. 分享網址為 `https://<帳號>.github.io/<repo>/`，後台為 `.../admin.html`。
 
 ## 示範帳號（僅供示範）
-- 帳號：`78257191`
+- 帳號：`changtingxie@gmail.com`
 - 密碼：由網站擁有者保管（不在 README 列出；但程式碼為公開，請勿與其他重要帳號共用）
 
 ## 重要限制
