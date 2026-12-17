@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-const DEMO_EMAIL="admin@demo.tw",DEMO_PW="demo1234"; // 示範帳號，正式版勿放前端，改用 Supabase Auth
+const DEMO_EMAIL="78257191",DEMO_PW="xVPMzpewnEPg8n"; // 後台帳號（公開 repo 可見，勿與其他重要帳號共用密碼；正式版改用 Supabase Auth）
 const seed=[["王小明","ming@example.tw","0912-000-001","臺北市","北部","每日預報",3,"啟用","2026-08-03"],
 ["陳小華","hua@example.tw","0912-000-002","高雄市","南部","降雨提醒",5,"啟用","2026-08-18"],
 ["林大同","tong@example.tw","0912-000-003","花蓮縣","東部","警特報",2,"啟用","2026-09-02"],
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  showAdmin(sessionStorage.getItem("wxAdminV2")==="1");
  $("#loginForm").onsubmit=e=>{e.preventDefault();
   if($("#loginEmail").value.trim()===DEMO_EMAIL&&$("#loginPw").value===DEMO_PW){sessionStorage.setItem("wxAdminV2","1");showAdmin(true);}
-  else $("#loginMsg").textContent="帳號或密碼錯誤（示範帳號見 README）。";};
+  else $("#loginMsg").textContent="帳號或密碼錯誤。";};
  $("#logoutBtn").onclick=()=>{sessionStorage.removeItem("wxAdminV2");showAdmin(false);};
  ["q","fRegion","fStatus","fSort"].forEach(id=>$("#"+id).addEventListener("input",render));
  $("#resetForm").onclick=()=>{$("#userForm").reset();$("#uId").value="";};

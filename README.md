@@ -27,8 +27,8 @@ cd taiwan-weather-deploy && python3 -m http.server 8000
 3. 分享網址為 `https://<帳號>.github.io/<repo>/`，後台為 `.../admin.html`。
 
 ## 示範帳號（僅供示範）
-- Email：`admin@demo.tw`
-- 密碼：`demo1234`
+- 帳號：`78257191`
+- 密碼：由網站擁有者保管（不在 README 列出；但程式碼為公開，請勿與其他重要帳號共用）
 
 ## 重要限制
 - GitHub Pages 只有靜態託管、無伺服器後端／資料庫：後台登入與用戶 CRUD 為 **localStorage demo**，只存在該瀏覽器、不跨裝置、不具安全性。**公開 repo 不可放真實密碼或真實用戶資料。**
